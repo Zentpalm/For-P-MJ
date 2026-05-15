@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To: พี่ Mj</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="background-decor" id="particles"></div>
+
+    <main>
+        
+        <section class="section hero" id="hero">
+            <div class="hero-content">
+                <div class="kuromi-wrapper float-animation">
+                    <img src="assets/images/kuromi1.png" alt="Kuromi Greeting P' Mj" class="hero-img">
+                </div>
+                <div class="hero-text-box">
+                    <p class="pre-title">ผมก็ไม่รู้ว่าพี่จะชอบไหม</p>
+                    <h1 class="main-title">แต่ผมตั้งใจทำให้พี่จริงๆครับ</h1>
+                </div>
+                <div class="hero-actions">
+                    <button id="btnPlayMusic" class="btn btn-secondary">เปิดเพลง</button>
+                    <button id="btnScrollDown" class="btn btn-primary">เลื่อนลงไปดู</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section memories" id="memories">
+            <div class="container">
+                <div class="memory-grid">
+                    <div class="memory-card reveal">
+                        <div class="card-inner">
+                            <p>เวลาคุยกับพี่แล้วทำให้ผมมีชีวิตชีวามากครับ</p>
+                        </div>
+                    </div>
+                    <div class="memory-card reveal">
+                        <div class="card-inner">
+                            <p>เวลาพี่วีนพี่ดูน่ารักมากๆครับ</p>
+                        </div>
+                    </div>
+                    <div class="memory-card reveal">
+                        <div class="card-inner">
+                            <p>แค่เห็นข้อความพี่เด้งมาผมก็ยิ้มเลยครับ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section letter" id="letter">
+            <div class="letter-container reveal">
+                <div class="letter-paper">
+                    <div class="letter-content" id="typewriterText">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section music-player-section reveal">
+            <div class="player-card">
+                <div class="kuromi-mini float-animation-slow">
+                    <img src="assets/images/kuromi2.png" alt="Kuromi Loves Music">
+                </div>
+                <div class="player-info">
+                    <p class="now-playing">กำลังเล่น</p>
+                    <h2 class="song-title">พี่คงไม่ชอบผมหรอก</h2>
+                    <div class="visualizer" id="visualizer">
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    </div>
+                </div>
+                <div class="audio-controls">
+                    <audio id="loveSong" autoplay loop>
+                        <source src="assets/music/song.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <button id="toggleAudio" class="btn-play-pause">
+                        <span id="playIcon">▶</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section final" id="final">
+            <div class="final-content reveal">
+                <p class="final-message">
+                    ต่อให้พี่จะชอบผมหรือไม่<br>
+                    อย่างน้อยเว็บนี้ก็เกิดขึ้นมา<br>
+                    <span>เพราะพี่เลยนะ</span>
+                </p>
+                <button id="btnFinalAction" class="btn btn-sparkle">กดตรงนี้ได้ไหม</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal" id="loveModal">
+        <div class="modal-content reveal">
+            <div class="modal-kuromi-wrapper">
+                <img src="assets/images/kuromi3.png" alt="Kuromi Loves P' Mj" class="modal-kuromi-img">
+            </div>
+            <p>พี่โดนตกแล้วครับ อย่าเขินๆ</p>
+            <p class="final-love-msg"></p>
+            <button class="btn btn-close" onclick="closeModal()">ปิดหน้าต่างนี้</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

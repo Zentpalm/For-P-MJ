@@ -1,0 +1,323 @@
+:root {
+    --primary-purple: #b388ff;
+    --deep-purple: #4a148c;
+    --soft-pink: #ff80ab;
+    --dark-bg: #121212;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --text-light: #f3e5f5;
+    
+    --smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Mali', cursive;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+.background-decor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart-particle {
+    position: absolute;
+    color: var(--primary-purple);
+    opacity: 0.2;
+    animation: floatingParticles 15s linear infinite;
+}
+
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero {
+    background: radial-gradient(circle at center, #2a1b3d 0%, #121212 100%);
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 700px;
+}
+
+.kuromi-wrapper {
+    margin-bottom: 30px;
+}
+
+.hero-img {
+    width: 180px;
+    filter: drop-shadow(0 0 15px var(--primary-purple));
+}
+
+.hero-text-box .pre-title {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.hero-text-box .main-title {
+    font-family: 'Itim', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--primary-purple);
+    text-shadow: 0 0 20px rgba(179, 136, 255, 0.4);
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Mali', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--smooth);
+    margin: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-purple);
+    color: white;
+    box-shadow: 0 4px 15px rgba(179, 136, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--primary-purple);
+    color: var(--primary-purple);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter: brightness(1.1);
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.memory-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--smooth);
+}
+
+.memory-card:hover {
+    border-color: var(--soft-pink);
+    transform: translateY(-10px);
+}
+
+.letter-paper {
+    background-color: #fafafa;
+    color: #333;
+    padding: 60px 40px;
+    border-radius: 2px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 20px 20px 0px var(--primary-purple);
+    position: relative;
+}
+
+.letter-content {
+    font-family: 'Itim', cursive;
+    font-size: 1.3rem;
+    white-space: pre-line;
+    border-left: 2px solid rgba(0,0,0,0.05);
+    padding-left: 20px;
+}
+
+
+.player-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1b3d 100%);
+    padding: 30px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border: 1px solid var(--primary-purple);
+    width: 100%;
+    max-width: 500px;
+}
+
+.kuromi-mini img {
+    width: 80px;
+}
+
+.song-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 20px;
+}
+
+.bar {
+    width: 4px;
+    background: var(--soft-pink);
+    border-radius: 2px;
+    height: 20%;
+}
+
+.playing .bar {
+    animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+.playing .bar:nth-child(2) { animation-delay: 0.2s; }
+.playing .bar:nth-child(3) { animation-delay: 0.4s; }
+.playing .bar:nth-child(4) { animation-delay: 0.1s; }
+
+
+.final-message {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.final-message span {
+    color: var(--soft-pink);
+    font-weight: bold;
+}
+
+@keyframes float-animation {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+.float-animation { animation: float-animation 4s ease-in-out infinite; }
+
+@keyframes float-animation-slow {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.float-animation-slow { animation: float-animation-slow 5s ease-in-out infinite; }
+
+@keyframes pulse {
+    from { height: 20%; }
+    to { height: 100%; }
+}
+
+@keyframes floatingParticles {
+    from { transform: translateY(100vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+
+.cursor-glow {
+    width: 20px;
+    height: 20px;
+    background: var(--primary-purple);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    filter: blur(8px);
+    opacity: 0.6;
+    transition: transform 0.1s ease;
+}
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--dark-bg);
+    padding: 50px;
+    border-radius: 30px;
+    border: 2px solid var(--soft-pink);
+    text-align: center;
+    font-size: 1.5rem;
+    box-shadow: 0 0 30px rgba(255, 128, 171, 0.3);
+}
+
+.modal-content p {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(179, 136, 255, 0.3);
+}
+
+.final-love-msg {
+    color: var(--primary-purple);
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.modal-kuromi-wrapper {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-kuromi-img {
+    max-width: 150px;
+    border-radius: 15px;
+    filter: drop-shadow(0 0 10px var(--primary-purple));
+    animation: float-animation-slow 5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .hero-text-box .main-title { font-size: 1.8rem; }
+    .player-card { flex-direction: column; text-align: center; }
+    .letter-paper { margin: 15px; padding: 40px 20px; }
+}
